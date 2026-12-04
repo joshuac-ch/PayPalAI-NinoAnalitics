@@ -1,0 +1,2196 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NinoAnalytics | Marketplace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #09111f;
+    --surface: #111c2e;
+    --surface2: #17243a;
+    --border: #253650;
+    --text: #edf3fc;
+    --muted: #8b9bb5;
+    --blue: #2879ed;
+    --blue-light: #54a5ff;
+    --green: #2dc995;
+    --red: #ff6b78;
+    --yellow: #f5bb55;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+header {
+    min-height: 75px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    background: #0c1728;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font: 800 21px Manrope;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--blue-light);
+}
+
+nav {
+    display: flex;
+    gap: 7px;
+}
+
+nav button {
+    padding: 11px 15px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav button:hover,
+nav button.active {
+    background: var(--surface2);
+    color: white;
+}
+
+.config {
+    display: flex;
+    gap: 8px;
+}
+
+input, select, textarea {
+    background: #0c1728;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    outline: none;
+    width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--blue-light);
+}
+
+.config input {
+    width: 145px;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 25px 70px;
+}
+
+h1, h2, h3, h4 {
+    font-family: Manrope, sans-serif;
+}
+
+h2 {
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.btn {
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    border-color: var(--blue-light);
+}
+
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1767d5;
+}
+
+.btn-danger {
+    color: var(--red);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.loading {
+    padding: 45px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.error {
+    padding: 14px;
+    background: #351d2b;
+    border: 1px solid #743748;
+    border-radius: 9px;
+    color: #ffb2ba;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.tag {
+    display: inline-block;
+    background: #20314b;
+    color: #b9d6ff;
+    padding: 5px 9px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tag.green {
+    color: var(--green);
+    background: #14372f;
+}
+
+.tag.yellow {
+    color: var(--yellow);
+    background: #3c301a;
+}
+
+.tag.red {
+    color: var(--red);
+    background: #3b202a;
+}
+
+/* MARKETPLACE */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    overflow: hidden;
+    transition: transform .2s, border-color .2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: #426b9f;
+}
+
+.product-image {
+    height: 230px;
+    background: linear-gradient(145deg, #203a5c, #111d31);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    color: #9bbce7;
+    font-size: 13px;
+    text-align: center;
+}
+
+.product-content {
+    padding: 19px;
+}
+
+.product-content h3 {
+    margin: 7px 0;
+}
+
+.product-description {
+    min-height: 44px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.product-price {
+    font: 800 23px Manrope;
+    color: var(--blue-light);
+}
+
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.product-actions button {
+    flex: 1;
+}
+
+/* TABLAS */
+
+.table-container {
+    overflow-x: auto;
+    padding: 8px 17px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* DETALLES Y DISPUTAS */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.panel {
+    padding: 22px;
+    margin-bottom: 17px;
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.data-row span:first-child {
+    color: var(--muted);
+}
+
+/* REPUTACIÓN */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.stat {
+    padding: 15px;
+    background: #0c1728;
+    border-radius: 9px;
+}
+
+.stat strong {
+    display: block;
+    font: 800 23px Manrope;
+    margin-bottom: 5px;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.progress {
+    display: flex;
+    height: 12px;
+    background: #26354a;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 14px 0;
+}
+
+/* CHAT */
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 0;
+}
+
+.message {
+    max-width: 88%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface2);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #1855a3;
+}
+
+.message.agent {
+    align-self: flex-start;
+}
+
+.message.tool {
+    align-self: center;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.suggestions button {
+    font-size: 11px;
+    padding: 6px 9px;
+}
+
+/* MODAL */
+
+#modal {
+    position: relative;
+    z-index: 20;
+}
+
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 35px 15px;
+}
+
+.modal-content {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    width: 100%;
+    max-width: 620px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 50;
+    padding: 15px 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    max-width: 90%;
+}
+
+@media(max-width: 950px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        position: static;
+        padding: 16px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .config {
+        width: 100%;
+    }
+
+    .config input {
+        width: 50%;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .product-grid,
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-image {
+        height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Nino<span>Analytics</span></div>
+
+    <nav id="navigation">
+        <button class="active" data-view="market">Marketplace</button>
+        <button data-view="orders">Mis órdenes</button>
+        <button data-view="disputes">Disputas</button>
+    </nav>
+
+    <div class="config">
+        <input id="api" placeholder="Backend URL">
+        <input id="buyer" placeholder="Buyer ID">
+        <input id="seller" placeholder="Seller ID">
+    </div>
+</header>
+
+<main id="app">
+    <div class="loading">Cargando marketplace...</div>
+</main>
+
+<div id="modal"></div>
+
+<script>
+
+/* =====================================================
+   1. CONFIGURACIÓN DE ENDPOINTS
+===================================================== */
+
+const EP = {
+    products: () => "/products/all",
+
+    reputation: s => `/sellers/${s}/reputation`,
+
+    createOrder: () => "/orders",
+
+    capture: id => `/orders/${id}/capture`,
+
+    orders: b => `/orders/get/?order_id=${encodeURIComponent(b)}`,
+
+    order: id => `/order/${id}`,
+
+    disputes: s => `/dispute/history-seller/?seller_id=${encodeURIComponent(s)}`,
+
+    dispute: id => `/dispute/${id}`,
+
+    openDispute: () => "/dispute",
+
+    agent: () => "/agent/chat"
+};
+
+
+/* =====================================================
+   2. CONFIGURACIÓN GENERAL
+===================================================== */
+
+const $ = selector => document.querySelector(selector);
+
+const app = $("#app");
+
+let currentView = "market";
+
+let products = [];
+
+let currentDispute = null;
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function money(value, currency = "USD") {
+    return `${currency} ${Number(value ?? 0).toFixed(2)}`;
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    return isNaN(date) ? "—" : date.toLocaleString("es-PE");
+}
+
+function getApi() {
+    return $("#api").value.replace(/\/+$/, "");
+}
+
+function toast(message, error = false) {
+    const element = document.createElement("div");
+
+    element.className = "toast";
+
+    element.style.borderColor = error ? "var(--red)" : "var(--green)";
+
+    element.textContent = message;
+
+    document.body.appendChild(element);
+
+    setTimeout(() => element.remove(), 3500);
+}
+
+function showError(error) {
+    return `
+        <div class="error">
+            ${escapeHTML(error.message || error)}
+        </div>
+    `;
+}
+
+
+/* =====================================================
+   3. CLIENTE HTTP
+===================================================== */
+
+async function api(path, options = {}) {
+
+    let response;
+
+    try {
+        response = await fetch(getApi() + path, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...options.headers
+            },
+            body: options.body
+                ? JSON.stringify(options.body)
+                : undefined
+        });
+
+    } catch (error) {
+        throw new Error(
+            "No se pudo conectar con FastAPI. Verifica el backend y CORS."
+        );
+    }
+
+    if (!response.ok) {
+
+        let detail = "";
+
+        try {
+            const data = await response.json();
+            detail = data.detail || JSON.stringify(data);
+        } catch {}
+
+        throw new Error(
+            `${response.status}: ${detail || response.statusText}`
+        );
+    }
+
+    if (response.status === 204) return null;
+
+    return response.json();
+}
+
+
+/* =====================================================
+   4. NAVEGACIÓN
+===================================================== */
+
+$("#navigation").addEventListener("click", event => {
+
+    const button = event.target.closest("[data-view]");
+
+    if (!button) return;
+
+    navigate(button.dataset.view);
+
+});
+
+async function navigate(view, argument = null) {
+
+    currentView = view;
+
+    document.querySelectorAll("[data-view]").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.view === view
+        );
+    });
+
+    app.innerHTML = `<div class="loading">Cargando información...</div>`;
+
+    try {
+
+        await Views[view](argument);
+
+    } catch (error) {
+
+        app.innerHTML = showError(error);
+
+    }
+}
+
+
+/* =====================================================
+   5. VALIDACIONES
+===================================================== */
+
+function getBuyer() {
+
+    const value = $("#buyer").value.trim();
+
+    if (!value) {
+        toast("Ingresa el ID del comprador.", true);
+        return null;
+    }
+
+    return value;
+}
+
+function getSeller() {
+
+    const value = $("#seller").value.trim();
+
+    if (!value) {
+        toast("Ingresa el ID del vendedor.", true);
+        return null;
+    }
+
+    return value;
+}
+
+
+/* =====================================================
+   6. VISTAS PRINCIPALES
+===================================================== */
+
+const Views = {
+
+
+    /* -----------------------------------------------
+       MARKETPLACE
+    ----------------------------------------------- */
+
+    async market() {
+
+        products = await api(EP.products());
+
+        if (!Array.isArray(products)) {
+            throw new Error("La respuesta de /products no es una lista.");
+        }
+
+        app.innerHTML = `
+
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">NINO STORE</div>
+                    <h2>Explora nuestros productos</h2>
+                    <p class="muted">
+                        Encuentra productos y compra de forma segura.
+                    </p>
+                </div>
+
+                <span class="tag">${products.length} productos</span>
+            </section>
+
+            ${
+                products.length
+                ? `
+                    <section class="product-grid">
+
+                        ${products.map((product, index) => `
+
+                            <article class="card product-card">
+
+                                <div class="product-image">
+
+                                    ${
+                                        product.image
+                                        ? `
+                                            <img
+                                                src="${escapeHTML(product.image)}"
+                                                alt="${escapeHTML(product.name)}"
+                                                onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                                            >
+                                        `
+                                        : ""
+                                    }
+
+                                    <div
+                                        class="image-placeholder"
+                                        style="${product.image_url ? "display:none" : ""}"
+                                    >
+                                        Imagen del producto
+                                    </div>
+
+                                </div>
+
+                                <div class="product-content">
+
+                                    <div class="eyebrow">
+                                        PRODUCTO
+                                    </div>
+
+                                    <h3>
+                                        ${escapeHTML(product.name)}
+                                    </h3>
+
+                                    <p class="product-description">
+                                        ${escapeHTML(product.description)}
+                                    </p>
+
+                                    <div class="product-footer">
+
+                                        <div>
+                                            <span class="muted">Precio</span>
+                                            <div class="product-price">
+                                                ${money(product.price, product.currency)}
+                                            </div>
+                                        </div>
+
+                                        <span class="muted">
+                                            ${escapeHTML(product.seller_name || product.seller_id)}
+                                        </span>
+
+                                    </div>
+
+                                    <div class="product-actions">
+
+                                        <button
+                                            class="btn"
+                                            onclick="showProduct(${index})"
+                                        >
+                                            Detalles
+                                        </button>
+
+                                        <button
+                                            class="btn"
+                                            onclick="showReputation(${index})"
+                                        >
+                                            Vendedor
+                                        </button>
+
+                                        <button
+                                            class="btn btn-primary"
+                                            onclick="purchase(${index})"
+                                        >
+                                            Comprar
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        `).join("")}
+
+                    </section>
+                `
+                : `
+                    <div class="card empty">
+                        <h3>No hay productos disponibles</h3>
+                        <p>Cuando existan productos registrados aparecerán aquí.</p>
+                    </div>
+                `
+            }
+
+        `;
+    },
+
+
+    /* -----------------------------------------------
+       MIS ÓRDENES
+    ----------------------------------------------- */
+
+    async orders() {
+
+        const buyerId = getBuyer();
+
+        if (!buyerId) {
+            app.innerHTML = `
+                <div class="card empty">
+                    <h3>Identifica tu cuenta</h3>
+                    <p>Ingresa tu Buyer ID para consultar tus órdenes.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const orders = await api(EP.orders(buyerId));
+
+        app.innerHTML = `
+
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">COMPRAS</div>
+                    <h2>Mis órdenes</h2>
+                    <p class="muted">
+                        Consulta tus compras y el estado de tus pedidos.
+                    </p>
+                </div>
+
+                <button class="btn" onclick="navigate('orders')">
+                    Actualizar
+                </button>
+
+            </section>
+
+            ${
+                orders.length
+                ? `
+                    <section class="card table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Orden</th>
+                                    <th>Producto</th>
+                                    <th>Vendedor</th>
+                                    <th>Total</th>
+                                    <th>Pago</th>
+                                    <th>Envío</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                ${orders.map(order => `
+
+                                    <tr>
+
+                                        <td>${escapeHTML(order.id)}</td>
+
+                                        <td>${escapeHTML(order.product_name)}</td>
+
+                                        <td>${escapeHTML(order.seller_name)}</td>
+
+                                        <td>
+                                            ${money(order.amount, order.currency)}
+                                        </td>
+
+                                        <td>
+                                            <span class="tag">
+                                                ${escapeHTML(order.payment_status)}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="tag">
+                                                ${escapeHTML(order.shipment_status || "Pendiente")}
+                                            </span>
+                                        </td>
+
+                                        <td>${formatDate(order.created_at)}</td>
+
+                                        <td>
+                                            <button
+                                                class="btn"
+                                                onclick="showOrder('${escapeHTML(order.id)}')"
+                                            >
+                                                Ver
+                                            </button>
+
+                                            <button
+                                                class="btn btn-danger"
+                                                onclick="createDispute('${escapeHTML(order.id)}')"
+                                            >
+                                                Disputar
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                `).join("")}
+
+                            </tbody>
+
+                        </table>
+
+                    </section>
+                `
+                : `
+                    <div class="card empty">
+                        <h3>Aún no tienes compras</h3>
+                        <p>Tus órdenes aparecerán aquí cuando realices una compra.</p>
+                    </div>
+                `
+            }
+
+        `;
+    },
+
+
+    /* -----------------------------------------------
+       DISPUTAS
+    ----------------------------------------------- */
+
+    async disputes() {
+
+        const sellerId = getSeller();
+
+        if (!sellerId) {
+
+            app.innerHTML = `
+                <div class="card empty">
+                    <h3>Consulta las disputas</h3>
+                    <p>Ingresa el Seller ID para consultar su historial.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+        const disputes = await api(EP.disputes(sellerId));
+
+        app.innerHTML = `
+
+            <section class="page-heading">
+
+                <div>
+                    <div class="eyebrow">RESOLUCIÓN DE CONFLICTOS</div>
+                    <h2>Centro de disputas</h2>
+                    <p class="muted">
+                        Historial y seguimiento de las disputas de tus ventas.
+                    </p>
+                </div>
+
+                <button class="btn" onclick="navigate('disputes')">
+                    Actualizar
+                </button>
+
+            </section>
+
+            ${
+                disputes.length
+                ? `
+                    <section class="card table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Disputa</th>
+                                    <th>Orden</th>
+                                    <th>Comprador</th>
+                                    <th>Motivo</th>
+                                    <th>Monto</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                    <th>Resultado</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                ${disputes.map(dispute => `
+
+                                    <tr>
+
+                                        <td>${escapeHTML(dispute.id)}</td>
+
+                                        <td>${escapeHTML(dispute.order_id)}</td>
+
+                                        <td>${escapeHTML(dispute.buyer_name)}</td>
+
+                                        <td>${escapeHTML(dispute.motivo)}</td>
+
+                                        <td>${money(dispute.monto)}</td>
+
+                                        <td>
+                                            <span class="tag">
+                                                ${escapeHTML(dispute.estado)}
+                                            </span>
+                                        </td>
+
+                                        <td>${formatDate(dispute.created_at)}</td>
+
+                                        <td>${escapeHTML(dispute.resultado || "Pendiente")}</td>
+
+                                        <td>
+                                            <button
+                                                class="btn btn-primary"
+                                                onclick="showDispute('${escapeHTML(dispute.id)}')"
+                                            >
+                                                Gestionar
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                `).join("")}
+
+                            </tbody>
+
+                        </table>
+
+                    </section>
+                `
+                : `
+                    <div class="card empty">
+                        <h3>No hay disputas registradas</h3>
+                        <p>Las disputas aparecerán aquí cuando se genere alguna.</p>
+                    </div>
+                `
+            }
+
+        `;
+    },
+
+
+    /* -----------------------------------------------
+       DETALLE DE UNA DISPUTA
+    ----------------------------------------------- */
+
+    async dispute(id) {
+
+        currentDispute = id;
+
+        const dispute = await api(EP.dispute(id));
+
+        let order = null;
+
+        try {
+            order = await api(EP.order(dispute.order_id));
+        } catch (error) {
+            console.warn("No se pudo cargar la orden:", error);
+        }
+
+        app.innerHTML = `
+
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">GESTIÓN DE CASOS</div>
+                    <h2>Disputa #${escapeHTML(id)}</h2>
+                    <p class="muted">
+                        Consulta la información y conversa con el agente.
+                    </p>
+                </div>
+
+                <button class="btn" onclick="navigate('disputes')">
+                    ← Volver
+                </button>
+
+            </div>
+
+            <div class="detail-layout">
+
+                <section>
+
+                    <div class="card panel">
+
+                        <h3>Información de la disputa</h3>
+
+                        <div class="data-list">
+
+                            ${dataRow("ID", dispute.id)}
+
+                            ${dataRow("Orden", dispute.order_id)}
+
+                            ${dataRow("Motivo", dispute.motivo)}
+
+                            ${dataRow("Estado", dispute.estado)}
+
+                            ${dataRow("Clasificación", dispute.clasificacion || "Sin clasificar")}
+
+                            ${dataRow("Resultado", dispute.resultado || "Pendiente")}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card panel">
+
+                        <h3>Información de la orden</h3>
+
+                        ${
+                            order
+                            ? `
+                                <div class="data-list">
+
+                                    ${dataRow("Producto", order.product_name)}
+
+                                    ${dataRow("Comprador", order.buyer_name)}
+
+                                    ${dataRow("Vendedor", order.seller_name)}
+
+                                    ${dataRow("Monto", money(order.amount, order.currency))}
+
+                                    ${dataRow("Pago", order.payment_status)}
+
+                                    ${dataRow("Envío", order.shipment?.status || "Sin información")}
+
+                                </div>
+                            `
+                            : `<p class="muted">No se pudo obtener la orden.</p>`
+                        }
+
+                    </div>
+
+
+                    <div class="card panel">
+
+                        <h3>Ofertas realizadas</h3>
+
+                        ${
+                            renderList(dispute.offers, offer => `
+
+                                <div class="data-row">
+
+                                    <div>
+                                        <b>
+                                            ${money(offer.amount ?? offer.monto, offer.currency ?? offer.moneda)}
+                                        </b>
+
+                                        <p class="muted">
+                                            ${escapeHTML(offer.type ?? offer.tipo)}
+                                            · ${escapeHTML(offer.made_by ?? offer.autor)}
+                                        </p>
+
+                                        <p class="muted">
+                                            ${escapeHTML(offer.reason ?? offer.razon)}
+                                        </p>
+                                    </div>
+
+                                    <span class="tag">
+                                        ${escapeHTML(offer.status ?? offer.estado)}
+                                    </span>
+
+                                </div>
+
+                            `)
+                        }
+
+                    </div>
+
+                </section>
+
+
+                <section>
+
+                    <div class="card panel">
+
+                        <h3>Evidencias</h3>
+
+                        ${
+                            renderList(dispute.evidences, evidence => `
+
+                                <div class="data-row">
+
+                                    <div>
+                                        <b>
+                                            ${escapeHTML(evidence.type ?? evidence.tipo)}
+                                        </b>
+
+                                        <p class="muted">
+                                            ${escapeHTML(evidence.source ?? evidence.origen)}
+                                        </p>
+
+                                        <p class="muted">
+                                            ${escapeHTML(evidence.analysis ?? evidence.analisis)}
+                                        </p>
+                                    </div>
+
+                                    <span class="muted">
+                                        ${formatDate(evidence.created_at)}
+                                    </span>
+
+                                </div>
+
+                            `)
+                        }
+
+                    </div>
+
+
+                    <div class="card panel">
+
+                        <h3>Seguimiento de envío</h3>
+
+                        ${
+                            renderList(order?.shipment?.tracking_events, event => `
+
+                                <div class="data-row">
+
+                                    <div>
+                                        <b>
+                                            ${escapeHTML(event.status ?? event.description)}
+                                        </b>
+
+                                        <p class="muted">
+                                            ${escapeHTML(event.description || "")}
+                                        </p>
+                                    </div>
+
+                                    <span class="muted">
+                                        ${formatDate(event.date ?? event.created_at)}
+                                    </span>
+
+                                </div>
+
+                            `)
+                        }
+
+                    </div>
+
+
+                    <div class="card panel">
+
+                        <h3>Línea de tiempo</h3>
+
+                        ${
+                            renderList(dispute.line_time, event => `
+
+                                <div class="data-row">
+
+                                    <div>
+                                        <b>
+                                            ${escapeHTML(event.event ?? event.evento ?? event.description)}
+                                        </b>
+                                    </div>
+
+                                    <span class="muted">
+                                        ${formatDate(event.date ?? event.created_at)}
+                                    </span>
+
+                                </div>
+
+                            `)
+                        }
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <section class="card panel" style="margin-top:20px">
+
+                <div class="page-heading">
+
+                    <div>
+                        <div class="eyebrow">ASISTENTE INTELIGENTE</div>
+                        <h3>Agente de resolución de disputas</h3>
+                        <p class="muted">
+                            Consulta el caso y solicita acciones al agente.
+                        </p>
+                    </div>
+
+                    <span class="tag green">Agente IA</span>
+
+                </div>
+
+                <div class="chat">
+
+                    <div class="messages" id="messages">
+
+                        <div class="message agent">
+                            Hola, puedo ayudarte a analizar esta disputa,
+                            revisar evidencias y preparar propuestas de solución.
+                            ¿Qué necesitas?
+                        </div>
+
+                    </div>
+
+                    <div class="suggestions">
+
+                        <button class="btn"
+                            onclick="sendMessage('¿Qué ocurrió con esta orden?')">
+                            Analizar orden
+                        </button>
+
+                        <button class="btn"
+                            onclick="sendMessage('Analiza las evidencias disponibles.')">
+                            Revisar evidencias
+                        </button>
+
+                        <button class="btn"
+                            onclick="sendMessage('¿Qué información falta para resolver esta disputa?')">
+                            Información faltante
+                        </button>
+
+                        <button class="btn"
+                            onclick="sendMessage('Resume todas las ofertas realizadas.')">
+                            Revisar ofertas
+                        </button>
+
+                        <button class="btn"
+                            onclick="sendMessage('Prepara una propuesta de solución.')">
+                            Proponer solución
+                        </button>
+
+                    </div>
+
+                    <div class="chat-form">
+
+                        <input
+                            id="messageInput"
+                            placeholder="Escribe tu mensaje al agente..."
+                            onkeydown="if(event.key === 'Enter') sendMessage()"
+                        >
+
+                        <button
+                            class="btn btn-primary"
+                            id="sendButton"
+                            onclick="sendMessage()"
+                        >
+                            Enviar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        `;
+    }
+
+};
+
+
+/* =====================================================
+   7. UTILIDADES DE RENDERIZADO
+===================================================== */
+
+function dataRow(label, value) {
+
+    return `
+        <div class="data-row">
+            <span>${escapeHTML(label)}</span>
+            <b>${escapeHTML(value)}</b>
+        </div>
+    `;
+}
+
+function renderList(items, renderer) {
+
+    if (!items?.length) {
+        return `<p class="muted">No hay registros disponibles.</p>`;
+    }
+
+    return `
+        <div class="data-list">
+            ${items.map(renderer).join("")}
+        </div>
+    `;
+}
+
+
+/* =====================================================
+   8. DETALLES DEL PRODUCTO
+===================================================== */
+
+function showProduct(index) {
+
+    const product = products[index];
+
+    modal(`
+
+        <div class="eyebrow">PRODUCTO</div>
+
+        <h2>${escapeHTML(product.name)}</h2>
+
+        <p class="muted">
+            ${escapeHTML(product.description)}
+        </p>
+
+        <div class="product-price">
+            ${money(product.price, product.currency)}
+        </div>
+
+        <div class="data-list" style="margin-top:20px">
+
+            ${dataRow("Vendedor", product.seller_name || product.seller_id)}
+
+            ${dataRow("ID del producto", product.id)}
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="btn" onclick="closeModal()">
+                Cerrar
+            </button>
+
+            <button class="btn btn-primary"
+                onclick="closeModal();purchase(${index})">
+                Comprar
+            </button>
+
+        </div>
+
+    `);
+}
+
+
+/* =====================================================
+   9. REPUTACIÓN DEL VENDEDOR
+===================================================== */
+
+async function showReputation(index) {
+
+    const product = products[index];
+
+    modal(`<div class="loading">Analizando reputación...</div>`);
+
+    try {
+
+        const reputation = await api(
+            EP.reputation(product.seller_id)
+        );
+
+        const sellerWon = Number(reputation.seller_won || 0);
+        const buyerWon = Number(reputation.buyer_won || 0);
+        const pending = Number(reputation.pending || 0);
+
+        const total = sellerWon + buyerWon + pending;
+
+        const resolved = sellerWon + buyerWon;
+
+        const percentage = number =>
+            resolved
+                ? Math.round(number * 100 / resolved)
+                : 0;
+
+        modal(`
+
+            <div class="eyebrow">ANÁLISIS DEL VENDEDOR</div>
+
+            <h2>
+                ${escapeHTML(reputation.seller_name || product.seller_name)}
+            </h2>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>${reputation.sales ?? "—"}</strong>
+                    <span>Ventas</span>
+                </div>
+
+                <div class="stat">
+                    <strong>${reputation.total_disputes ?? total}</strong>
+                    <span>Disputas</span>
+                </div>
+
+                <div class="stat">
+                    <strong>${pending}</strong>
+                    <span>Pendientes</span>
+                </div>
+
+            </div>
+
+            <h3>Resultados de disputas</h3>
+
+            <div class="progress">
+
+                <div style="width:${percentage(sellerWon)}%;background:var(--green)"></div>
+
+                <div style="width:${percentage(buyerWon)}%;background:var(--red)"></div>
+
+            </div>
+
+            <div class="data-list">
+
+                ${dataRow("Ganadas por vendedor", sellerWon)}
+
+                ${dataRow("Ganadas por comprador", buyerWon)}
+
+                ${dataRow("Pendientes", pending)}
+
+            </div>
+
+            <p class="muted">
+                ${escapeHTML(reputation.warning || "Análisis basado en el historial registrado.")}
+            </p>
+
+            ${
+                reputation.insufficient_data
+                ? `<div class="error">Historial insuficiente para obtener conclusiones sólidas.</div>`
+                : ""
+            }
+
+            <div class="modal-actions">
+
+                <button class="btn" onclick="closeModal()">
+                    Cerrar
+                </button>
+
+                <button class="btn btn-primary"
+                    onclick="closeModal();purchase(${index})">
+                    Continuar compra
+                </button>
+
+            </div>
+
+        `);
+
+    } catch (error) {
+
+        modal(`
+            ${showError(error)}
+            <button class="btn" onclick="closeModal()">Cerrar</button>
+        `);
+
+    }
+}
+
+
+/* =====================================================
+   10. COMPRA Y PAYPAL
+===================================================== */
+
+async function purchase(index) {
+
+    const buyerId = getBuyer();
+
+    if (!buyerId) return;
+
+    const product = products[index];
+
+    modal(`
+
+        <div class="eyebrow">CONFIRMACIÓN</div>
+
+        <h2>Resumen de compra</h2>
+
+        <h3>${escapeHTML(product.name)}</h3>
+
+        <p class="muted">
+            ${escapeHTML(product.description)}
+        </p>
+
+        <div class="product-price">
+            ${money(product.price, product.currency)}
+        </div>
+
+        <p class="muted">
+            Antes de continuar, puedes consultar la reputación del vendedor.
+        </p>
+
+        <div class="modal-actions">
+
+            <button class="btn" onclick="closeModal()">
+                Cancelar
+            </button>
+
+            <button class="btn" onclick="closeModal();showReputation(${index})">
+                Ver vendedor
+            </button>
+
+            <button class="btn btn-primary" id="payButton">
+                Pagar con PayPal
+            </button>
+
+        </div>
+
+    `);
+
+    $("#payButton").onclick = async event => {
+
+        const button = event.currentTarget;
+
+        button.disabled = true;
+
+        button.textContent = "Preparando pago...";
+
+        try {
+
+            const order = await api(EP.createOrder(), {
+                method: "POST",
+                body: {
+                    product_id: product.id,
+                    buyer_id: buyerId
+                }
+            });
+
+            if (!order.approval_url) {
+                throw new Error("No se recibió approval_url desde PayPal.");
+            }
+
+            localStorage.setItem("pending_order", order.id);
+
+            window.location.href = order.approval_url;
+
+        } catch (error) {
+
+            button.disabled = false;
+            button.textContent = "Pagar con PayPal";
+
+            toast(error.message, true);
+
+        }
+
+    };
+}
+
+
+/* =====================================================
+   11. DETALLE DE ORDEN
+===================================================== */
+
+async function showOrder(id) {
+
+    modal(`<div class="loading">Consultando orden...</div>`);
+
+    try {
+
+        const order = await api(EP.order(id));
+
+        const shipment = order.shipment;
+
+        modal(`
+
+            <div class="eyebrow">DETALLE DE COMPRA</div>
+
+            <h2>Orden #${escapeHTML(order.id)}</h2>
+
+            <div class="data-list">
+
+                ${dataRow("Producto", order.product_name)}
+
+                ${dataRow("Comprador", order.buyer_name)}
+
+                ${dataRow("Vendedor", order.seller_name)}
+
+                ${dataRow("Monto", money(order.amount, order.currency))}
+
+                ${dataRow("Pago", order.payment_status)}
+
+                ${dataRow("Envío", shipment?.status || "Sin información")}
+
+                ${dataRow("Fecha", formatDate(order.created_at))}
+
+                ${dataRow("PayPal ID", order.paypal_order_id || "—")}
+
+            </div>
+
+            <h3 style="margin-top:25px">Seguimiento</h3>
+
+            ${
+                renderList(shipment?.tracking_events, event => `
+
+                    <div class="data-row">
+
+                        <b>${escapeHTML(event.status || event.description)}</b>
+
+                        <span class="muted">
+                            ${formatDate(event.date || event.created_at)}
+                        </span>
+
+                    </div>
+
+                `)
+            }
+
+            <div class="modal-actions">
+
+                <button class="btn" onclick="closeModal()">
+                    Cerrar
+                </button>
+
+                <button class="btn btn-danger"
+                    onclick="closeModal();createDispute('${escapeHTML(id)}')">
+                    Abrir disputa
+                </button>
+
+            </div>
+
+        `);
+
+    } catch (error) {
+
+        modal(showError(error));
+
+    }
+}
+
+
+/* =====================================================
+   12. CREAR DISPUTA
+===================================================== */
+
+function createDispute(orderId) {
+
+    modal(`
+
+        <div class="eyebrow">NUEVA DISPUTA</div>
+
+        <h2>¿Cuál es el problema?</h2>
+
+        <p class="muted">
+            Describe el motivo por el cual deseas abrir una disputa.
+        </p>
+
+        <label>Motivo</label>
+
+        <select id="disputeReason">
+
+            <option value="Producto no recibido">
+                Producto no recibido
+            </option>
+
+            <option value="Producto diferente al anunciado">
+                Producto diferente al anunciado
+            </option>
+
+            <option value="Producto dañado">
+                Producto dañado
+            </option>
+
+            <option value="Otro">
+                Otro
+            </option>
+
+        </select>
+
+        <div class="modal-actions">
+
+            <button class="btn" onclick="closeModal()">
+                Cancelar
+            </button>
+
+            <button class="btn btn-primary" id="confirmDispute">
+                Crear disputa
+            </button>
+
+        </div>
+
+    `);
+
+    $("#confirmDispute").onclick = async event => {
+
+        const button = event.currentTarget;
+
+        button.disabled = true;
+
+        try {
+
+            const result = await api(EP.openDispute(), {
+                method: "POST",
+                body: {
+                    order_id: orderId,
+                    motivo: $("#disputeReason").value
+                }
+            });
+
+            closeModal();
+
+            toast("Disputa creada correctamente.");
+
+            await navigate("dispute", result.id);
+
+        } catch (error) {
+
+            button.disabled = false;
+
+            toast(error.message, true);
+
+        }
+
+    };
+
+}
+
+
+/* =====================================================
+   13. CONSULTAR DISPUTA
+===================================================== */
+
+async function showDispute(id) {
+
+    await navigate("dispute", id);
+
+}
+
+
+/* =====================================================
+   14. CHAT DEL AGENTE IA
+===================================================== */
+
+async function sendMessage(suggestedText = null) {
+
+    const input = $("#messageInput");
+
+    const messages = $("#messages");
+
+    const button = $("#sendButton");
+
+    if (!input || !messages) return;
+
+    const message = suggestedText || input.value.trim();
+
+    if (!message) return;
+
+    const disputeId = currentDispute;
+
+    input.value = "";
+
+    button.disabled = true;
+
+    messages.insertAdjacentHTML("beforeend", `
+
+        <div class="message user">
+            ${escapeHTML(message)}
+        </div>
+
+        <div class="message agent" id="agentWaiting">
+            Analizando...
+        </div>
+
+    `);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+
+        const response = await api(EP.agent(), {
+            method: "POST",
+            body: {
+                dispute_id: disputeId,
+                message: message
+            }
+        });
+
+        $("#agentWaiting")?.remove();
+
+        if (response.tool_calls?.length) {
+
+            response.tool_calls.forEach(tool => {
+
+                messages.insertAdjacentHTML("beforeend", `
+
+                    <div class="message tool">
+                        Herramienta ejecutada: ${escapeHTML(tool.name)}
+                    </div>
+
+                `);
+
+            });
+
+        }
+
+        messages.insertAdjacentHTML("beforeend", `
+
+            <div class="message agent">
+                ${escapeHTML(response.reply)}
+            </div>
+
+        `);
+
+        const actionTools = [
+            "send_message",
+            "make_offer",
+            "provide_evidence"
+        ];
+
+        if (response.tool_calls?.some(tool =>
+            actionTools.includes(tool.name)
+        )) {
+
+            await navigate("dispute", disputeId);
+
+            return;
+        }
+
+    } catch (error) {
+
+        $("#agentWaiting")?.remove();
+
+        messages.insertAdjacentHTML("beforeend", `
+
+            <div class="message agent">
+                Error: ${escapeHTML(error.message)}
+            </div>
+
+        `);
+
+    } finally {
+
+        if ($("#sendButton")) {
+            $("#sendButton").disabled = false;
+        }
+
+        if ($("#messages")) {
+            $("#messages").scrollTop = $("#messages").scrollHeight;
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   15. MODALES
+===================================================== */
+
+function modal(content) {
+
+    $("#modal").innerHTML = `
+
+        <div class="modal-bg" onclick="if(event.target === this) closeModal()">
+
+            <div class="modal-content" role="dialog" aria-modal="true">
+
+                ${content}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function closeModal() {
+    $("#modal").innerHTML = "";
+}
+
+
+/* =====================================================
+   16. RETORNO DE PAYPAL
+===================================================== */
+
+async function checkPayPalReturn() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const paypalToken = params.get("token");
+
+    const pendingOrder = localStorage.getItem("pending_order");
+
+    if (!paypalToken || !pendingOrder) {
+
+        await navigate("market");
+
+        return;
+    }
+
+    try {
+
+        const result = await api(EP.capture(pendingOrder), {
+            method: "POST"
+        });
+
+        localStorage.removeItem("pending_order");
+
+        window.history.replaceState(
+            {},
+            "",
+            window.location.pathname
+        );
+
+        if (result.payment_status === "COMPLETED") {
+
+            toast("¡Pago confirmado correctamente!");
+
+        } else {
+
+            toast(
+                "Estado del pago: " + result.payment_status,
+                true
+            );
+
+        }
+
+        await navigate("orders");
+
+    } catch (error) {
+
+        toast(error.message, true);
+
+        await navigate("market");
+
+    }
+
+}
+
+
+/* =====================================================
+   17. INICIALIZACIÓN
+===================================================== */
+
+$("#api").value =
+    localStorage.getItem("api_url") || "http://localhost:8000";
+
+$("#buyer").value =
+    localStorage.getItem("buyer_id") || "";
+
+$("#seller").value =
+    localStorage.getItem("seller_id") || "";
+
+$("#api").addEventListener("change", () => {
+    localStorage.setItem("api_url", $("#api").value);
+});
+
+$("#buyer").addEventListener("change", () => {
+    localStorage.setItem("buyer_id", $("#buyer").value);
+});
+
+$("#seller").addEventListener("change", () => {
+    localStorage.setItem("seller_id", $("#seller").value);
+});
+
+checkPayPalReturn();
+
+</script>
+
+</body>
+</html>
