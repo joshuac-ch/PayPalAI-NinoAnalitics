@@ -13,7 +13,7 @@ class UserRepository(UserPort):
 
     async def get(self, user_id):
         try:
-            result= self.collection_user.find_one({"_id": ObjectId(user_id)})
+            result=await self.collection_user.find_one({"_id": ObjectId(user_id)})
             if result is None:
                 return None
             result["_id"] = str(result["_id"])
@@ -29,7 +29,7 @@ class UserRepository(UserPort):
     async def save(self, user):
         try:
             user_dict = user.model_dump()
-            result = self.collection_user.insert_one(user_dict)
+            result =await self.collection_user.insert_one(user_dict)
             return {
                 "id": str(result.inserted_id),
                 "success": True
