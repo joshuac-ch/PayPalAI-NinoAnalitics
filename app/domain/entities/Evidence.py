@@ -11,4 +11,3 @@ class Evidence:
     fecha       : datetime
     created_at  : datetime
     updated_at  : datetime 
-    _id: str | None = None
