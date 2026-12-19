@@ -7,9 +7,9 @@ class Offer:
     
     monto           : float
     tipo            : str
-    propuesta_por   : Enum["cliente","vendedor"]
+    currency        : str
+    propuesta_por   : str
     razon           : str
     estado          : str
     created_at      : datetime
     updated_at      : datetime
-    _id: str | None = None
