@@ -10,7 +10,13 @@ class Order:
     monto               : float
     estado              : str
     term_id             : str
-    paypal_id           : str
+    
+    paypal_order_id: str | None
+    paypal_capture_id: str | None
+
+    payment_status: str
+    currency: str
+
     riesgo              : int
     ubicacion           : str
     terms_accepted_at   : datetime
