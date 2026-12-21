@@ -12,6 +12,18 @@ class SaveDisputeUseCase:
         except Exception as e:
             return f"Ocurrio un error en create_dispute {e}"
 
+    async def add_evidence_dispute(self,dispute_id,evidence):
+        try:
+            return await self.dispute_port.add_evidence(dispute_id,evidence)
+        except Exception as e:
+            return f"Error add_evidence_dispute {e}"
+    
+    async def add_offer_dispute(self,dispute_id,offer):
+        try:
+            return await self.dispute_port.add_offer(dispute_id,offer)
+        except Exception as e:
+            return f"Error add_offer_dispute {e}"    
+
     async def execute(self,dispute):
         try:
             valid_order=await self.order_port.get(dispute.order_id)
