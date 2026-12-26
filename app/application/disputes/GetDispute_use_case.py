@@ -7,3 +7,8 @@ class GetDisputeUseCase:
         self.dispute_port=dispute_port
 
 
+    async def list_seller_history(self,seller_id):
+        try:
+            return await self.dispute_port.list_seller(seller_id)
+        except Exception as e:
+            return f"Error en list_seller_history {e}"    
